@@ -1,0 +1,418 @@
+GCP Products Page Demo
+Cloud.google.com
+
+Products--> Networking--> Virtual Private Cloud(VPC)
+--> Your little area of the GCP Cloud
+--> You configure networking and security
+-->Some resources run inside a VPC (Compute Engine, Coud SQL, etc..)
+--> Some resources run outside a VPC (Cloud Storage, Cloud DNS, etc.. )
+
+Compute Engine
+-->
+![alt text](image.png)
+
+
+Cloud Functions
+Google Cloud Functions
+Cloud Functions is a Google Cloud service that lets you run small pieces of code in response to an event or an HTTP request, without managing servers.
+
+It is now called Cloud Run functions in Google's current product terminology.
+
+Think of it as: You write the code → Google runs it when needed → You pay based on usage.
+1. How does it work?
+Trigger / Event
+
+HTTP request, file upload, database event
+
+
+Cloud Function
+
+Executes your Python, JavaScript, Go or other supported code
+
+
+Action / Output
+
+Processes data, sends notifications, stores results, etc.
+
+
+2. Real-world examples
+Scenario	What the function does
+File upload	Automatically processes an uploaded image
+Website	Responds to an HTTP request
+Database	Executes code when a database record changes
+Notifications	Sends an email when an order is placed
+Automotive	Processes vehicle diagnostic data when received
+
+3. Automotive example
+Imagine a connected BMW vehicle sends diagnostic information to a cloud platform.
+Vehicle / ECU
+
+Diagnostic data: error code P0420
+
+Cloud Pub/Sub
+
+Receives the vehicle event
+
+Cloud Function
+
+Processes and validates the diagnostic data
+
+BigQuery / Cloud Storage
+
+Stores processed information for analysis
+
+
+This is a simplified example of an event-driven architecture.
+4. Important terminology
+- Function: Your small piece of code.
+- Trigger: What starts the function.
+- HTTP trigger: Runs when an HTTP request arrives.
+- Event-driven: Code runs when something happens.
+- Serverless: Google manages the underlying infrastructure.
+- Execution: One run of your function.
+- Runtime: The programming environment, such as Python.
+- Scaling: Automatically handles increases or decreases in requests.
+5. Cloud Functions vs Compute Engine
+Feature	Cloud Functions	Compute Engine
+Infrastructure	Google manages it	You manage the VM
+Usage	Event-driven code	Full virtual machine
+Server management	Minimal	More responsibility
+Scaling	Automatic	Configure scaling
+Best for	Small event-driven tasks	Full applications and custom environments
+
+6. Try learning with Python
+A very simple Python function:
+def hello_world(request):    return "Hello from Google Cloud!"
+
+
+
+When an HTTP request triggers this function, it returns the message.
+
+Remember: Cloud Functions is useful when you want to execute code without managing a server.
+
+For your GCP learning, I recommend understanding these three services together:
+1. Compute Engine – Run virtual machines.
+2. Cloud Run – Run containerised applications.
+3. Cloud Functions – Run code in response to events or requests.
+I can next show you how to create your first Python Cloud Function step by step using the Google Cloud Console.
+
+
+Nearline
+Google Cloud Storage – Nearline
+Nearline is a storage class in Google Cloud Storage designed for data that you access occasionally, approximately once a month or less.
+
+It is useful for storing data that you want to keep but do not need to access frequently.
+1. Simple example
+Imagine you have automotive testing data:
+- Daily vehicle logs
+- ECU diagnostic reports
+- Old test execution reports
+- Historical OTA campaign records
+You may need recent logs frequently, but historical reports only occasionally.
+
+You can store those older reports in Nearline Storage to reduce storage costs compared with Standard Storage.
+
+2. Google Cloud Storage classes
+Storage class	Typical use
+Standard	Frequently accessed data
+Nearline	Accessed about once a month or less
+Coldline	Accessed about once a quarter or less
+Archive	Rarely accessed, long-term retention
+
+3. Important Nearline characteristics
+- Lower storage cost than Standard in typical use cases.
+- Higher data retrieval costs than Standard.
+- Minimum storage duration: 30 days.
+- Suitable for backups and historical records.
+- Data remains available when needed; it is not an offline tape archive.
+
+Identitiy and Access Management (IAM)
+Google Cloud IAM – Identity and Access Management
+IAM stands for Identity and Access Management.
+
+IAM is a Google Cloud service that controls who can access your cloud resources and what actions they are allowed to perform.
+
+In simple words:
+- Who can access?
+- What can they access?
+- What can they do?
+Think of IAM as the security guard of your Google Cloud environment.
+1. Real-world example
+Imagine you are working on an automotive cloud project with three team members.
+Team member	Responsibility	Access
+Developer	Develop applications	Create and deploy applications
+Tester	Test applications	View logs and monitor services
+Administrator	Manage infrastructure	Full administrative permissions
+
+IAM ensures that each person receives only the permissions required for their job.
+2. How IAM works
+Principal (Who?)
+
+User, group or service account
+
+IAM Policy (Permissions)
+
+Defines which roles are assigned
+
+Google Cloud Resource
+
+VM, Storage Bucket, Database, etc.
+
+Access is allowed or denied based on applicable permissions and policies.
+
+3. Four important IAM concepts
+1. Principal – WHO?
+
+A principal is an identity that can receive access.
+
+Examples:
+- Google account (user)
+- Google group
+- Service account
+- Workforce identity
+2. Role – WHAT CAN THEY DO?
+
+A role is a collection of permissions.
+
+Google Cloud has three major role types:
+Role type	Meaning
+Basic roles	Owner, Editor, Viewer
+Predefined roles	Google-managed roles for specific services
+Custom roles	Roles you create with selected permissions
+
+Examples:
+- Viewer: View resources.
+- Editor: Modify many resources.
+- Owner: Broad administrative control, including IAM policy management.
+3. Permission – WHICH ACTION?
+
+A permission determines whether a particular action is allowed.
+
+Examples:
+- compute.instances.create
+- storage.objects.get
+- storage.objects.create
+4. IAM Policy – WHO GETS WHICH ROLE?
+
+An IAM policy connects principals with roles on a resource.
+
+For example:
+User: tester@gmail.com
+
+Role: Compute Viewer
+
+Resource: GCP Project
+
+Result:
+Can view Compute Engine resources.
+Cannot create or delete VMs.
+
+
+4. IAM hierarchy
+IAM policies can be applied at different levels of the Google Cloud resource hierarchy.
+Organization
+
+Folder
+
+Project
+
+Resources
+
+VMs, buckets, databases
+
+
+An IAM policy granted at a higher level is generally inherited by resources below it, subject to applicable policy rules.
+5. Service Account – Important for developers
+A service account is an identity used by an application or workload rather than a human user.
+
+Example:
+
+Imagine a Cloud Function needs to read a file from Cloud Storage.
+
+Instead of using your personal Google account, you assign a service account to the function and grant it the necessary Storage permissions.
+Cloud Function
+
+Service Account
+
+Identity assigned to the function
+
+Cloud Storage Bucket
+
+Access granted through IAM roles
+
+
+6. Important IAM terminology
+Term	Simple meaning
+Authentication	Proving who you are
+Authorization	Determining what you can do
+Principal	Identity receiving access
+Role	Collection of permissions
+Permission	Specific allowed action
+IAM Policy	Assigns roles to principals
+Service Account	Identity for applications
+Least Privilege	Give only necessary access
+MFA	Multi-Factor Authentication
+IAM Binding	Connects a principal to a role
+
+7. Authentication vs Authorization
+This is a very common interview question.
+- Authentication: Are you really who you claim to be?
+- Authorization: Are you allowed to perform this action?
+Example:
+
+You log into Google Cloud using your Gmail account.
+1. Google verifies your identity: Authentication.
+2. IAM checks whether you can create a virtual machine: Authorization.
+
+
+Cloud Monitoring
+Google Cloud Monitoring
+Cloud Monitoring is a Google Cloud service used to monitor the health, performance, availability and resource usage of your cloud infrastructure and applications.
+
+In simple words:
+
+It helps you answer questions such as:
+- Is my virtual machine running?
+- How much CPU and memory is being used?
+- Is my application responding slowly?
+- Are there any errors?
+- Is my cloud service unavailable?
+Think of Cloud Monitoring as the health-monitoring system of your cloud infrastructure.
+1. How does Cloud Monitoring work?
+Cloud Resources
+
+Compute Engine, Cloud Run, Cloud Functions, databases
+
+Cloud Monitoring
+
+Collects and analyses metrics
+
+Dashboard and Alerts
+
+Displays performance and detects problems
+
+Notification
+
+Email, SMS or other configured notification channels
+
+
+2. Important things Cloud Monitoring tracks
+Metric	What it tells you
+CPU Utilization	How much processor capacity is being used
+Memory Utilization	How much RAM is being consumed
+Disk Utilization	How much disk space is being used
+Network Traffic	Incoming and outgoing network data
+Request Count	Number of application requests
+Error Rate	Percentage or number of failed requests
+Latency	How long an application takes to respond
+Uptime	Whether a service is available
+
+3. Real-world automotive example
+Imagine you are working on a connected-vehicle backend system.
+
+Vehicles continuously send data to Google Cloud.
+
+Suppose 10,000 vehicles send diagnostic information to your cloud application.
+
+You want to monitor whether the backend is working correctly.
+Connected Vehicles
+
+Vehicle diagnostic and telemetry data
+
+Cloud Run / Backend Application
+
+Cloud Monitoring
+
+Tracks CPU, requests, errors and latency
+
+Alert: High Error Rate
+
+Notifies the engineering team
+
+
+For example, if the backend starts returning too many errors, Cloud Monitoring can trigger an alert so engineers can investigate.
+4. Important Cloud Monitoring terminology
+1. Metrics
+
+Measurements collected from cloud resources.
+
+Example: CPU utilization = 85%.
+
+2. Dashboard
+
+A visual screen showing the performance of your cloud infrastructure.
+
+3. Alerting Policy
+
+A rule that triggers an alert when a particular condition is met.
+
+Example: Send an email if CPU utilization remains above 80% for five minutes.
+
+4. Uptime Check
+
+Checks whether an application or endpoint is responding.
+
+5. Monitoring Agent
+
+Software that can collect additional system metrics from virtual machines, such as memory and disk usage.
+
+6. Notification Channel
+
+The destination where an alert is sent, such as email, SMS or an integrated service.
+
+7. Threshold
+
+A predefined limit used to identify unusual behaviour.
+
+Example: CPU usage greater than 90%.
+5. Cloud Monitoring vs Cloud Logging
+This is an important distinction for GCP interviews.
+Cloud Monitoring	Cloud Logging
+Tracks performance	Records events and messages
+Works with metrics	Works with logs
+Shows CPU utilization	Shows application error messages
+Creates metric-based alerts	Helps investigate recorded events
+Answers: How is the system performing?	Answers: What happened?
+
+Example
+Monitoring: CPU utilization reached 95%.
+
+
+Logging: Application recorded a database connection timeout.
+
+
+Together, they help engineers identify and troubleshoot problems.
+6. Example monitoring dashboard
+Sample cloud infrastructure dashboard
+CPU utilization
+45%
+Illustrative value
+
+
+Memory usage
+62%
+Illustrative value
+
+
+Error rate
+0.5%
+Illustrative value
+
+
+Request latency
+120 ms
+Illustrative value
+
+
+
+Example: System operating normally
+These are fictional example values, not live Google Cloud measurements.
+
+7. Where can you find Cloud Monitoring?
+Open the Google Cloud Console:
+Google Cloud Monitoring ConsoleYou can explore:
+1. Dashboards
+2. Metrics Explorer
+3. Alerting
+4. Uptime Checks
+5. Services and SLOs
