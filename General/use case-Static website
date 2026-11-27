@@ -1,0 +1,4 @@
+-->Each bucket has a unique name
+-->Each bucket has a unique DNS name
+-->Can be potentially reachable on the internet
+-->By default they are not 

@@ -1,0 +1,5 @@
+google cloud-->Cloud Storage--> Bucket
+Create Bucket--> give the name of bucket(it should be unique)
+-->choose where to store(choose closest region from Region section )
+-->choose how to store your data(choose standard just for demo)
+-->Choose how to control access to objects()
